@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Digital Literacy Buddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Sidebar Styles */
+        .admin-sidebar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            color: white;
+            position: fixed;
+            width: 260px;
+            padding: 0;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .sidebar-header h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #ffc107;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+        
+        .dashboard-header {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Statistics Cards */
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+        
+        /* Table Card */
+        .table-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            margin: 0 0.125rem;
+        }
+        
+        .badge-status {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        /* Modal Styles */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            border-left: none;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-color: transparent;
+            background-color: transparent;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary);
+            background-color: white;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            padding-top: 1.5rem;
+        }
+        
+        /* Refresh Button */
+        .refresh-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .refresh-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Search Bar */
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        
+        .search-box input {
+            padding-left: 2.5rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <h4><i class="bi bi-shield-check"></i> Admin Panel</h4>
+            <small>Digital Literacy Buddy</small>
+        </div>
+        
+        <nav class="nav flex-column mt-3">
+            <a class="nav-link active" href="#" data-section="overview">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a class="nav-link" href="#" data-section="users">
+                <i class="bi bi-people"></i> Users Management
+            </a>
+            <a class="nav-link" href="#" data-section="requests">
+                <i class="bi bi-question-circle"></i> Help Requests
+            </a>
+            <a class="nav-link" href="#" data-section="events">
+                <i class="bi bi-calendar-event"></i> Events
+            </a>
+            <a class="nav-link" href="#" data-section="messages">
+                <i class="bi bi-chat-dots"></i> Messages
+            </a>
+            <a class="nav-link" href="#" data-section="contact">
+                <i class="bi bi-envelope"></i> Contact Messages
+            </a>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <a class="nav-link" href="/api/logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">Welcome, Admin!</h2>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-calendar3"></i> <span id="currentDate"></span> |
+                        <i class="bi bi-clock"></i> <span id="currentTime"></span>
+                    </p>
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="refreshAllData()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overview Section -->
+        <div id="overviewSection" class="content-section">
+            <h3 class="mb-4">Dashboard Overview</h3>
+            
+            <!-- Statistics Cards -->
+            <div class="row">
+                <!-- Total Users -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e3f2fd; color: #2196f3;">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-value" id="totalUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                </div>
+                
+                <!-- Help Seekers -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fff3e0; color: #ff9800;">
+                            <i class="bi bi-person-raised-hand"></i>
+                        </div>
+                        <div class="stat-value" id="helpSeekers">0</div>
+                        <div class="stat-label">Help Seekers</div>
+                    </div>
+                </div>
+                
+                <!-- Volunteers -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e8f5e9; color: #4caf50;">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <div class="stat-value" id="volunteers">0</div>
+                        <div class="stat-label">Volunteers</div>
+                    </div>
+                </div>
+                
+                <!-- Total Events -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #f3e5f5; color: #9c27b0;">
+                            <i class="bi bi-calendar-check-fill"></i>
+                        </div>
+                        <div class="stat-value" id="totalEvents">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                </div>
+                
+                <!-- Open Requests -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #ffebee; color: #f44336;">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                        </div>
+                        <div class="stat-value" id="openRequests">0</div>
+                        <div class="stat-label">Open Requests</div>
+                    </div>
+                </div>
+                
+                <!-- In Progress -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fff9c4; color: #ffc107;">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <div class="stat-value" id="inProgressRequests">0</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                </div>
+                
+                <!-- Resolved -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e0f2f1; color: #009688;">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="stat-value" id="resolvedRequests">0</div>
+                        <div class="stat-label">Resolved</div>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Events -->
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e1f5fe; color: #03a9f4;">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="stat-value" id="upcomingEvents">0</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Users Management Section -->
+        <div id="usersSection" class="content-section" style="display: none;">
+            <h3 class="mb-4">Users Management</h3>
+            
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h5 class="mb-0">All Users</h5>
+                    <div class="search-box" style="width: 300px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" id="userSearch" placeholder="Search users...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Mobile</th>
+                                <th>City</th>
+                                <th>Rating</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="9" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Help Requests Section -->
+        <div id="requestsSection" class="content-section" style="display: none;">
+            <h3 class="mb-4">Help Requests Management</h3>
+            
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h5 class="mb-0">All Help Requests</h5>
+                    <div class="search-box" style="width: 300px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" id="requestSearch" placeholder="Search requests...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Seeker</th>
+                                <th>Volunteer</th>
+                                <th>Category</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <tr>
+                                <td colspan="9" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Events Section -->
+        <div id="eventsSection" class="content-section" style="display: none;">
+            <h3 class="mb-4">Events Management</h3>
+            
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h5 class="mb-0">All Events</h5>
+                    <button class="btn btn-primary" onclick="openCreateEventModal()">
+                        <i class="bi bi-plus-circle"></i> Add New Event
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Date & Time</th>
+                                <th>Mode</th>
+                                <th>Participants</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Messages Section -->
+        <div id="messagesSection" class="content-section" style="display: none;">
+            <h3 class="mb-4">Messages Monitoring</h3>
+            
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h5 class="mb-0">Recent Messages (Last 500)</h5>
+                    <div class="search-box" style="width: 300px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" id="messageSearch" placeholder="Search messages...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Request</th>
+                                <th>Sender</th>
+                                <th>Message</th>
+                                <th>Type</th>
+                                <th>Sent At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Messages Section -->
+        <div id="contactSection" class="content-section" style="display: none;">
+            <h3 class="mb-4">Contact Form Messages</h3>
+            
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h5 class="mb-0">Contact Messages</h5>
+                    <div class="search-box" style="width: 300px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" id="contactSearch" placeholder="Search messages...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Received</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modals will be added by JavaScript as needed -->
+    <div id="modalContainer"></div>
+    
+    <!-- Floating Refresh Button -->
+    <button class="refresh-btn" onclick="refreshAllData()" title="Refresh All Data">
+        <i class="bi bi-arrow-clockwise fs-4"></i>
+    </button>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/admin_full.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - Digital Literacy Buddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="bg-light">
+    <section class="min-vh-100 d-flex align-items-center py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-lg border-0 rounded-4">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-5">
+                                <i class="bi bi-rocket-takeoff text-primary" style="font-size: 4rem;"></i>
+                                <h2 class="fw-bold text-primary mt-3">Welcome! Let's Get Started</h2>
+                                <p class="text-muted">Choose your role to personalize your experience</p>
+                            </div>
+
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-6">
+                                    <div class="card border-2 border-primary role-card h-100" data-role="Help Seeker">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-hand-index-thumb text-primary" style="font-size: 3rem;"></i>
+                                            <h4 class="fw-bold mt-3 mb-3">I Need Help</h4>
+                                            <p class="text-muted mb-4">Get assistance with digital tasks</p>
+                                            <ul class="list-unstyled text-start">
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Connect with volunteers</li>
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Learn at your pace</li>
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Multi-language support</li>
+                                            </ul>
+                                            <button class="btn btn-primary btn-lg w-100 select-role">Select</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card border-2 border-success role-card h-100" data-role="Volunteer">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-heart-fill text-success" style="font-size: 3rem;"></i>
+                                            <h4 class="fw-bold mt-3 mb-3">I Want to Volunteer</h4>
+                                            <p class="text-muted mb-4">Help others learn technology</p>
+                                            <ul class="list-unstyled text-start">
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Make a difference</li>
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Earn certificates</li>
+                                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Build your skills</li>
+                                            </ul>
+                                            <button class="btn btn-success btn-lg w-100 select-role">Select</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="languageSection" class="d-none">
+                                <hr class="my-4">
+                                <h5 class="fw-bold mb-3">Select your preferred languages:</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="English" id="lang1">
+                                            <label class="form-check-label fw-bold" for="lang1">English</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Hindi" id="lang2">
+                                            <label class="form-check-label fw-bold" for="lang2">Hindi (हिंदी)</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Marathi" id="lang3">
+                                            <label class="form-check-label fw-bold" for="lang3">Marathi (मराठी)</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Bengali" id="lang4">
+                                            <label class="form-check-label fw-bold" for="lang4">Bengali (বাংলা)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="continueBtn" class="btn btn-primary btn-lg w-100 mt-4">
+                                    <i class="bi bi-arrow-right-circle me-2"></i>Continue to Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedRole = '';
+
+        document.querySelectorAll('.select-role').forEach(btn => {
+            btn.addEventListener('click', function() {
+                selectedRole = this.closest('.role-card').dataset.role;
+                document.querySelectorAll('.role-card').forEach(card => {
+                    card.classList.remove('border-3', 'shadow-lg');
+                    card.classList.add('border-2');
+                });
+                this.closest('.role-card').classList.add('border-3', 'shadow-lg');
+                document.getElementById('languageSection').classList.remove('d-none');
+            });
+        });
+
+        document.getElementById('continueBtn').addEventListener('click', function() {
+            const languages = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                languages.push(cb.value);
+            });
+
+            if (languages.length === 0) {
+                alert('Please select at least one language.');
+                return;
+            }
+
+            fetch('/api/complete_onboarding', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role: selectedRole, languages: languages })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/dashboard';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('Failed to complete onboarding');
+            });
+        });
+    </script>
+</body>
+</html>
