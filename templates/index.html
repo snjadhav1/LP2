@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Literacy Buddy - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <i class="bi bi-book-half me-2"></i>Digital Literacy Buddy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/events">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light fw-bold ms-2 px-4 py-2" href="/login_page">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-warning fw-bold ms-2 px-4 py-2" href="/register_page">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6 text-white hero-content">
+                    <h1 class="display-3 fw-bold mb-4 animate-fade-in">
+                        Bridge the <span class="text-warning">Digital Divide</span>
+                    </h1>
+                    <p class="lead mb-4 fs-5">
+                        A human-powered helpdesk connecting non-tech savvy people with compassionate volunteers in multiple languages.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="/register_page" class="btn btn-warning btn-lg px-5 py-3 fw-bold">
+                            <i class="bi bi-person-plus me-2"></i>Get Started
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-light btn-lg px-5 py-3">
+                            <i class="bi bi-play-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                    <div class="mt-5 d-flex gap-4">
+                        <div class="stat-box">
+                            <h3 class="fw-bold text-warning">500+</h3>
+                            <p class="mb-0">People Helped</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 class="fw-bold text-warning">200+</h3>
+                            <p class="mb-0">Active Volunteers</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 class="fw-bold text-warning">5</h3>
+                            <p class="mb-0">Languages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=80" 
+                         alt="Senior Learning Digital Technology" class="img-fluid rounded-4 shadow-lg animate-float">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-primary mb-3">How It Works</h2>
+                <p class="lead text-muted">Simple steps to get started</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary text-white rounded-circle mb-3">
+                                <i class="bi bi-person-plus fs-1"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">1. Register</h4>
+                            <p class="text-muted">Sign up as a help seeker or volunteer. Choose your preferred language and role in just minutes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success text-white rounded-circle mb-3">
+                                <i class="bi bi-link-45deg fs-1"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">2. Connect</h4>
+                            <p class="text-muted">Our smart matching system connects you with the perfect volunteer who speaks your language.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-warning text-dark rounded-circle mb-3">
+                                <i class="bi bi-hand-thumbs-up fs-1"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">3. Learn</h4>
+                            <p class="text-muted">Get personalized help through calls, video chats, or in-person sessions at your convenience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-primary mb-3">Why Choose Us?</h2>
+                <p class="lead text-muted">Empowering everyone to embrace technology</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <i class="bi bi-translate text-primary fs-1 mb-3"></i>
+                        <h5 class="fw-bold">Multi-Language Support</h5>
+                        <p class="text-muted">Get help in Hindi, English, Marathi, and more languages</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <i class="bi bi-clock text-success fs-1 mb-3"></i>
+                        <h5 class="fw-bold">Flexible Scheduling</h5>
+                        <p class="text-muted">Book sessions at times that work for you</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <i class="bi bi-shield-check text-warning fs-1 mb-3"></i>
+                        <h5 class="fw-bold">Safe & Secure</h5>
+                        <p class="text-muted">Verified volunteers and secure communications</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <i class="bi bi-heart text-danger fs-1 mb-3"></i>
+                        <h5 class="fw-bold">Free Service</h5>
+                        <p class="text-muted">Completely free for all users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-primary mb-3">Success Stories</h2>
+                <p class="lead text-muted">Hear from our community</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Sunita+Sharma&background=0D6EFD&color=fff" 
+                                     class="rounded-circle me-3" width="60" height="60" alt="Sunita">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Sunita Sharma</h6>
+                                    <small class="text-muted">Help Seeker</small>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <p class="text-muted">"I never thought I could learn video calling at my age. My volunteer was so patient and kind. Now I talk to my grandchildren every week!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Rohit+Kumar&background=198754&color=fff" 
+                                     class="rounded-circle me-3" width="60" height="60" alt="Rohit">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Rohit Kumar</h6>
+                                    <small class="text-muted">Volunteer</small>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <p class="text-muted">"Volunteering here has been incredibly rewarding. Seeing the joy on someone's face when they learn something new is priceless!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Meena+Patel&background=FFC107&color=000" 
+                                     class="rounded-circle me-3" width="60" height="60" alt="Meena">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Meena Patel</h6>
+                                    <small class="text-muted">Help Seeker</small>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <p class="text-muted">"The volunteer helped me set up online banking. Now I can pay bills from home. Thank you so much!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-3">Ready to Start Your Digital Journey?</h2>
+            <p class="lead mb-4">Join thousands of learners and volunteers making a difference</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="/register_page" class="btn btn-warning btn-lg px-5 py-3 fw-bold">
+                    <i class="bi bi-person-plus me-2"></i>Register Now
+                </a>
+                <a href="/about" class="btn btn-outline-light btn-lg px-5 py-3">
+                    <i class="bi bi-info-circle me-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">Digital Literacy Buddy</h5>
+                    <p class="text-muted">Bridging the digital divide, one person at a time.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="/about" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="/events" class="text-muted text-decoration-none">Resources</a></li>
+                        <li><a href="/contact" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Digital Literacy Buddy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

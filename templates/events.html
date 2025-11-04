@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Resources - Digital Literacy Buddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <i class="bi bi-book-half me-2"></i>Digital Literacy Buddy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/events">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold text-primary">Learning Resources</h1>
+                <p class="lead text-muted">Helpful guides and tutorials</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Search and Filter -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search resources...">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <select id="categoryFilter" class="form-select form-select-lg">
+                        <option value="all">All Categories</option>
+                        <option value="Email">Email</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Video Calls">Video Calls</option>
+                        <option value="Banking">Online Banking</option>
+                        <option value="Government">Government Services</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="row g-4" id="resourcesContainer">
+                <!-- Resources will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2025 Digital Literacy Buddy. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const resources = [
+            { title: "How to Create an Email Account", category: "Email", description: "Step-by-step guide for creating and using an email account on Gmail.", icon: "envelope", difficulty: "Beginner" },
+            { title: "Sending Attachments in Email", category: "Email", description: "Learn how to send photos, documents, and other files via email.", icon: "paperclip", difficulty: "Beginner" },
+            { title: "Getting Started with Facebook", category: "Social Media", description: "Introduction to creating and using a Facebook account safely.", icon: "facebook", difficulty: "Beginner" },
+            { title: "Using WhatsApp Effectively", category: "Social Media", description: "Tips for sending messages, voice notes, and making calls on WhatsApp.", icon: "whatsapp", difficulty: "Beginner" },
+            { title: "Joining a Zoom Call", category: "Video Calls", description: "Learn how to join and participate in Zoom meetings.", icon: "camera-video", difficulty: "Intermediate" },
+            { title: "Google Meet Basics", category: "Video Calls", description: "How to join Google Meet video calls with ease.", icon: "google", difficulty: "Beginner" },
+            { title: "Online Banking Safety", category: "Banking", description: "Important tips to keep your online banking secure.", icon: "shield-check", difficulty: "Intermediate" },
+            { title: "UPI Payments Guide", category: "Banking", description: "Complete guide to making UPI payments using Google Pay or PhonePe.", icon: "credit-card", difficulty: "Beginner" },
+            { title: "Aadhaar Services Online", category: "Government", description: "Access Aadhaar services online including updates and downloads.", icon: "file-earmark-text", difficulty: "Intermediate" },
+            { title: "Applying for PAN Card", category: "Government", description: "Step-by-step guide to apply for PAN card online.", icon: "card-list", difficulty: "Intermediate" }
+        ];
+
+        const container = document.getElementById('resourcesContainer');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        function displayResources(resourcesToShow) {
+            container.innerHTML = '';
+            
+            if (resourcesToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                            <p class="text-muted mt-3">No resources found</p>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            resourcesToShow.forEach(resource => {
+                const difficultyColor = resource.difficulty === 'Beginner' ? 'success' : 'warning';
+                const card = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card border-0 shadow-sm h-100 hover-lift">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon bg-primary text-white rounded me-3">
+                                        <i class="bi bi-${resource.icon} fs-3"></i>
+                                    </div>
+                                    <span class="badge bg-${difficultyColor}">${resource.difficulty}</span>
+                                </div>
+                                <h5 class="card-title fw-bold">${resource.title}</h5>
+                                <p class="card-text text-muted">${resource.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-info">${resource.category}</span>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function filterResources() {
+            const keyword = searchInput.value.toLowerCase();
+            const category = categoryFilter.value;
+
+            const filtered = resources.filter(resource => {
+                const matchesKeyword = resource.title.toLowerCase().includes(keyword) || 
+                                      resource.description.toLowerCase().includes(keyword);
+                const matchesCategory = category === 'all' || resource.category === category;
+                return matchesKeyword && matchesCategory;
+            });
+
+            displayResources(filtered);
+        }
+
+        searchInput.addEventListener('input', filterResources);
+        categoryFilter.addEventListener('change', filterResources);
+
+        // Initial load
+        displayResources(resources);
+    </script>
+</body>
+</html>

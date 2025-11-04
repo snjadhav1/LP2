@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Simple</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            padding-top: 20px;
+        }
+        .sidebar .nav-link { 
+            color: white; 
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 8px;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { 
+            background: rgba(255,255,255,0.2); 
+        }
+        .main-content { 
+            margin-left: 250px; 
+            padding: 30px;
+        }
+        .stat-card { 
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .table-container { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .badge-role-admin { background: #dc3545; }
+        .badge-role-volunteer { background: #28a745; }
+        .badge-role-seeker { background: #007bff; }
+        .action-btn { margin: 0 2px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h4 class="text-white text-center mb-4"><i class="bi bi-shield-check"></i> Admin Panel</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link {% if section == 'overview' %}active{% endif %}" href="/admin_simple?section=overview">
+                <i class="bi bi-speedometer2"></i> Overview
+            </a>
+            <a class="nav-link {% if section == 'users' %}active{% endif %}" href="/admin_simple?section=users">
+                <i class="bi bi-people"></i> Users
+            </a>
+            <a class="nav-link {% if section == 'requests' %}active{% endif %}" href="/admin_simple?section=requests">
+                <i class="bi bi-question-circle"></i> Requests
+            </a>
+            <a class="nav-link {% if section == 'events' %}active{% endif %}" href="/admin_simple?section=events">
+                <i class="bi bi-calendar-event"></i> Events
+            </a>
+            <a class="nav-link {% if section == 'messages' %}active{% endif %}" href="/admin_simple?section=messages">
+                <i class="bi bi-chat-dots"></i> Messages
+            </a>
+            <a class="nav-link {% if section == 'contact' %}active{% endif %}" href="/admin_simple?section=contact">
+                <i class="bi bi-envelope"></i> Contact
+            </a>
+            <hr class="text-white">
+            <a class="nav-link" href="/logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if section == 'overview' %}
+            <h2 class="mb-4">Dashboard Overview</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Total Users</h6>
+                            <h2>{{ stats.total_users }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Help Seekers</h6>
+                            <h2>{{ stats.help_seekers }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Volunteers</h6>
+                            <h2>{{ stats.volunteers }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Total Events</h6>
+                            <h2>{{ stats.total_events }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Open Requests</h6>
+                            <h2>{{ stats.open_requests }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">In Progress</h6>
+                            <h2>{{ stats.in_progress }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Resolved</h6>
+                            <h2>{{ stats.resolved }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <h6 class="text-muted">Upcoming Events</h6>
+                            <h2>{{ stats.upcoming_events }}</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if section == 'users' %}
+            <h2 class="mb-4">User Management</h2>
+            <div class="table-container">
+                <div class="d-flex justify-content-between mb-3">
+                    <input type="text" class="form-control w-25" id="searchBox" placeholder="Search users..." onkeyup="searchTable()">
+                </div>
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>City</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% if user.role == 'Admin' %}
+                                    <span class="badge badge-role-admin">Admin</span>
+                                {% elif user.role == 'Volunteer' %}
+                                    <span class="badge badge-role-volunteer">Volunteer</span>
+                                {% else %}
+                                    <span class="badge badge-role-seeker">{{ user.role }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ user.city or 'N/A' }}</td>
+                            <td>{{ "%.1f"|format(user.rating|float) if user.rating else 'N/A' }}</td>
+                            <td>
+                                <a href="/admin_simple/user/{{ user.id }}" class="btn btn-sm btn-info action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="/admin_simple/user/{{ user.id }}/edit" class="btn btn-sm btn-primary action-btn">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="/admin_simple/user/{{ user.id }}/delete" class="btn btn-sm btn-danger action-btn" 
+                                   onclick="return confirm('Delete {{ user.name }}?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if section == 'requests' %}
+            <h2 class="mb-4">Help Requests</h2>
+            <div class="table-container">
+                <input type="text" class="form-control w-25 mb-3" id="searchBox" placeholder="Search..." onkeyup="searchTable()">
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Seeker</th>
+                            <th>Status</th>
+                            <th>Urgency</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ req.id }}</td>
+                            <td>{{ req.title }}</td>
+                            <td>{{ req.seeker_name or 'N/A' }}</td>
+                            <td><span class="badge bg-{{ 'warning' if req.status=='Open' else 'success' }}">{{ req.status }}</span></td>
+                            <td><span class="badge bg-{{ 'danger' if req.urgency=='High' else 'warning' }}">{{ req.urgency }}</span></td>
+                            <td>{{ req.created_at.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                <a href="/admin_simple/request/{{ req.id }}" class="btn btn-sm btn-info action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="/admin_simple/request/{{ req.id }}/delete" class="btn btn-sm btn-danger action-btn" 
+                                   onclick="return confirm('Delete request?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if section == 'events' %}
+            <h2 class="mb-4">Events Management</h2>
+            <div class="table-container">
+                <div class="d-flex justify-content-between mb-3">
+                    <a href="/admin_simple/event/create" class="btn btn-success">
+                        <i class="bi bi-plus-circle"></i> Create Event
+                    </a>
+                    <input type="text" class="form-control w-25" id="searchBox" placeholder="Search..." onkeyup="searchTable()">
+                </div>
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in events %}
+                        <tr>
+                            <td>{{ event.id }}</td>
+                            <td>{{ event.title }}</td>
+                            <td>{{ event.event_type }}</td>
+                            <td>{{ event.event_date.strftime('%Y-%m-%d') if event.event_date else 'N/A' }}</td>
+                            <td><span class="badge bg-info">{{ event.mode }}</span></td>
+                            <td><span class="badge bg-{{ 'warning' if event.status=='Upcoming' else 'success' }}">{{ event.status }}</span></td>
+                            <td>
+                                <a href="/admin_simple/event/{{ event.id }}" class="btn btn-sm btn-info action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="/admin_simple/event/{{ event.id }}/edit" class="btn btn-sm btn-primary action-btn">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="/admin_simple/event/{{ event.id }}/delete" class="btn btn-sm btn-danger action-btn" 
+                                   onclick="return confirm('Delete event?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if section == 'messages' %}
+            <h2 class="mb-4">Messages Monitoring</h2>
+            <div class="table-container">
+                <input type="text" class="form-control w-25 mb-3" id="searchBox" placeholder="Search..." onkeyup="searchTable()">
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Request</th>
+                            <th>Sender</th>
+                            <th>Message</th>
+                            <th>Sent At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for msg in messages %}
+                        <tr>
+                            <td>{{ msg.id }}</td>
+                            <td>{{ msg.request_title or 'N/A' }}</td>
+                            <td>{{ msg.sender_name }}</td>
+                            <td>{{ msg.message[:50] }}...</td>
+                            <td>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                <a href="/admin_simple/message/{{ msg.id }}/delete" class="btn btn-sm btn-danger action-btn" 
+                                   onclick="return confirm('Delete message?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if section == 'contact' %}
+            <h2 class="mb-4">Contact Messages</h2>
+            <div class="table-container">
+                <input type="text" class="form-control w-25 mb-3" id="searchBox" placeholder="Search..." onkeyup="searchTable()">
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for msg in contact_messages %}
+                        <tr>
+                            <td>{{ msg.id }}</td>
+                            <td>{{ msg.name }}</td>
+                            <td>{{ msg.email }}</td>
+                            <td>{{ msg.message[:50] }}...</td>
+                            <td><span class="badge bg-{{ 'danger' if msg.status=='Unread' else 'success' }}">{{ msg.status }}</span></td>
+                            <td>
+                                <a href="/admin_simple/contact/{{ msg.id }}/read" class="btn btn-sm btn-warning action-btn">
+                                    Mark Read
+                                </a>
+                                <a href="/admin_simple/contact/{{ msg.id }}/delete" class="btn btn-sm btn-danger action-btn" 
+                                   onclick="return confirm('Delete?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple search function - only 10 lines!
+        function searchTable() {
+            const input = document.getElementById('searchBox');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('dataTable');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const text = rows[i].textContent.toLowerCase();
+                rows[i].style.display = text.includes(filter) ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

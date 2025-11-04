@@ -1,0 +1,47 @@
+services:
+  # Web Service
+  - type: web
+    name: digital-literacy-buddy
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.5
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: DEBUG
+        value: False
+      - key: DB_HOST
+        fromDatabase:
+          name: lp2-database
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: lp2-database
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: lp2-database
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: lp2-database
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: lp2-database
+          property: password
+
+  # Database Service (MySQL)
+  - type: pserv
+    name: lp2-database
+    env: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile.mysql
+    disk:
+      name: lp2-mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
